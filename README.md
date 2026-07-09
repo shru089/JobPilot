@@ -1,355 +1,218 @@
-<div align="center">
+# JobPilot
 
-# 🧭 JobPilot
+Career intelligence for technical students and early-career software engineers.
 
-### Career Intelligence Platform powered by AI
+JobPilot is an AI-assisted platform designed to answer a harder question than "what jobs exist?":
 
-Not another job board. A system that tells you *which* jobs fit you, *why*, and *what to learn next.*
+> Which jobs fit me, why do they fit, and what should I improve next?
 
-[![Status](https://img.shields.io/badge/status-active%20development-yellow)](#development-roadmap)
-[![License](https://img.shields.io/badge/license-MIT-blue)](#license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](#contributing)
-[![Made with Next.js](https://img.shields.io/badge/frontend-Next.js-black?logo=next.js)](#tech-stack)
-[![Made with FastAPI](https://img.shields.io/badge/backend-FastAPI-009688?logo=fastapi)](#tech-stack)
-[![Database](https://img.shields.io/badge/database-PostgreSQL-336791?logo=postgresql)](#tech-stack)
+Instead of optimizing for application volume, JobPilot is being designed to help users make better career decisions with explainable recommendations, skill-gap visibility, and a connected job-search workflow.
 
-[About](#about) · [Why JobPilot](#why-jobpilot) · [Features](#features) · [Core Loop](#core-product-loop) · [Docs](#documentation) · [Contributing](#contributing)
+## Current Status
 
-</div>
+JobPilot is in active early development.
 
-> **⚠️ Project status:** JobPilot is in **active early development**. Core modules described below are being built against a finalized PRD — this README reflects the intended MVP scope, not a shipped product. No performance, usage, or accuracy metrics exist yet. Contributions, feedback, and issue reports are welcome.
+This repository is currently documentation-first:
 
----
+- Product and technical planning documents are in place
+- Core implementation folders exist for `frontend`, `backend`, `automation`, and `database`
+- The main product code has not been built out yet
 
-## About
+That means this README describes the intended MVP and the current contributor workflow, not a fully shipped application.
 
-JobPilot is a Career Intelligence Platform built for technical students and early-career software engineers.
+## What JobPilot Is Meant To Do
 
-Most job platforms answer one question: *what jobs exist?* JobPilot is built to answer a different, harder question:
+The MVP is scoped around a simple loop:
 
-> **"Which jobs are right for me, why, and how do I unlock more opportunities?"**
+1. Upload a resume
+2. Build a structured Career Profile
+3. Discover relevant jobs
+4. Score job fit with explanations
+5. Identify missing skills
+6. Track applications
+7. Improve over time
 
-Instead of just listing openings, JobPilot helps users understand:
+Planned MVP capabilities include:
 
-- Which jobs actually fit their profile
-- Why they match or don't match a given role
-- What specific skill to learn next — and what it unlocks
-- How interview-ready they realistically are
-- Where they stand across every application they're tracking
-- How to make better career decisions overall
+- Resume upload and parsing
+- Career Profile creation and editing
+- Multi-source job discovery
+- Match Score and Confidence Score
+- Skill Gap Analysis
+- Opportunity Unlock recommendations
+- Dashboard summary
+- Application tracking
 
-JobPilot optimizes for **career intelligence**, not application volume.
+## Product Principles
 
----
+JobPilot is being built around a few non-negotiables:
 
-## Why JobPilot?
+- Explain recommendations instead of presenting black-box scores
+- Optimize for decision quality, not spam applications
+- Keep the user in control of irreversible actions
+- Prefer modular architecture over tightly coupled systems
+- Be honest about uncertainty
 
-Technical students and early-career engineers today typically don't know:
+## Planned Stack
 
-| Question | Current Reality |
-|---|---|
-| Which jobs actually suit me? | No structured way to know — resumes are submitted broadly and blindly. |
-| Why was I rejected? | Little to no explained feedback from most platforms. |
-| What should I learn next? | No connection between a skill gap and the opportunities it would unlock. |
-| Who should I even apply to? | Job discovery is fragmented across many disconnected platforms. |
-| What's my realistic shot at a given interview? | No visibility into fit before investing time in an application. |
+The current technical direction documented in the repo is:
 
-JobPilot exists to close this gap with a connected system: profile → discovery → matching → skill gaps → tracking, all tied together and explained.
+- Frontend: Next.js 15, React, Tailwind CSS
+- Backend: FastAPI, Python
+- Database: PostgreSQL, SQLAlchemy, Alembic
+- Automation: Playwright
+- AI layer: LLM-powered analysis and recommendation services
+- Dev environment: Docker Compose
 
----
-
-## Core Philosophy
-
-> **We don't optimize for more applications. We optimize for better career decisions.**
-
-Every recommendation JobPilot surfaces is held to one standard: **explain why, show evidence, recommend an action.**
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### JobPilot always
-- Explains **why** behind every score or recommendation
-- Shows evidence tied to real profile and job data
-- Recommends a concrete next action
-- Communicates uncertainty honestly
-
-</td>
-<td width="50%" valign="top">
-
-### JobPilot never
-- Fakes skills or invents experience
-- Presents assumptions as facts
-- Replaces the user's own decision-making
-- Optimizes for engagement over honesty
-
-</td>
-</tr>
-</table>
-
----
-
-## Features
-
-### ✅ Current MVP Scope
-
-| Module | What It Does |
-|---|---|
-| **Resume Upload** | Seed input for building a user's Career Profile |
-| **Career Profile** | Structured, editable representation of a user's skills, experience, and preferences |
-| **Job Discovery** | Multi-source job aggregation via an independent connector architecture |
-| **Match Engine** | Scores each job against the user's Career Profile |
-| **Match Score** | A per-job fit score, always paired with an explanation |
-| **Confidence Score** | Communicates how reliable a given match score is (High / Medium / Low) |
-| **Skill Gap Analysis** | Identifies missing skills relative to target roles |
-| **Opportunity Unlock** | Quantifies how many additional opportunities a specific skill would unlock |
-| **Dashboard** | Single consolidated view of matches, strengths, gaps, and next actions |
-| **Application Tracker** | Tracks jobs through Saved → Applied → Interview → Rejected / Offer |
-
-### 🔭 Future Roadmap
-
-| Module | Purpose |
-|---|---|
-| **Career DNA** | Career Profile evolved into a continuously-learning representation over time |
-| **Resume Tailoring** | Role-specific resume adjustments |
-| **HR Discovery** | Identifying the right people to reach out to at target companies |
-| **Cold Email Assistant** | AI-assisted, evidence-backed outreach drafting |
-| **Company Research** | Structured intelligence on target employers |
-| **Interview Intelligence** | Preparation tailored to a specific role and company |
-| **Market Intelligence** | Broader market and salary intelligence |
-
-None of the items above are built yet. They're documented here to make the long-term direction transparent to contributors and reviewers.
-
----
-
-## Core Product Loop
-
-JobPilot is built around one repeatable loop — every module above maps to exactly one stage of it.
-
-```mermaid
-flowchart TD
-    A[Resume Upload] --> B[Career Profile]
-    B --> C[Job Discovery]
-    C --> D[Match Analysis]
-    D --> E[Apply]
-    E --> F[Track]
-    F --> G[Improve Skills]
-    G --> B
-```
-
-Completing one cycle of this loop should measurably raise a user's match quality and expand their realistic opportunity set — that compounding effect, not any single feature, is what JobPilot is ultimately building toward.
-
----
-
-## Screenshots
-
-> 🚧 Screenshots and product walkthrough GIFs will be added here as the frontend reaches a demoable state.
-
-<details>
-<summary>Placeholder — Dashboard</summary>
-
-`docs/screenshots/dashboard.png` *(coming soon)*
-
-</details>
-
-<details>
-<summary>Placeholder — Match Explanation</summary>
-
-`docs/screenshots/match-explanation.png` *(coming soon)*
-
-</details>
-
-<details>
-<summary>Placeholder — Skill Gap / Opportunity Unlock</summary>
-
-`docs/screenshots/opportunity-unlock.png` *(coming soon)*
-
-</details>
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | Next.js, React, Tailwind CSS |
-| **Backend** | FastAPI, Python |
-| **Database** | PostgreSQL |
-| **Automation** | Playwright |
-| **AI / Intelligence** | LLM-powered resume analysis, job matching, and skill gap analysis |
-
----
+See [docs/TechSpec.md](docs/TechSpec.md) and [docs/Architecture.md](docs/Architecture.md) for the detailed rationale.
 
 ## Repository Structure
 
+```text
+AI_JobPilot/
+|-- frontend/      Next.js application
+|-- backend/       FastAPI application
+|-- automation/    Playwright-based job connectors
+|-- database/      Schema and migrations
+|-- docs/          Product, architecture, API, and planning docs
+|-- assets/        Supporting assets
+|-- diagrams/      Architecture and flow diagrams
+`-- README.md
 ```
-JobPilot/
-├── backend/       # FastAPI application, business logic, Match Engine
-├── frontend/      # Next.js + React application
-├── automation/    # Playwright-based job discovery connectors
-├── database/      # PostgreSQL schema and migrations
-├── docs/          # Founder context, PRD, and supporting documentation
-└── README.md
-```
 
----
+At the moment, the implementation directories are mostly placeholders while the system is being defined through the docs.
 
-## Documentation
+## Documentation Map
 
-JobPilot's documentation is treated as a source of truth, not an afterthought. Start here:
+If you are new to the project, these are the most useful documents to read in order:
 
-| Document | Description |
-|---|---|
-| [`docs/Founder_Context.md`](docs/Founder_Context.md) | Vision, mission, problem statement, product philosophy, and principles |
-| [`docs/JobPilot_PRD.md`](docs/JobPilot_PRD.md) | Full Product Requirements Document — functional requirements, acceptance criteria, MoSCoW scope |
-| [`docs/14_ProductLoop.md`](docs/14_ProductLoop.md) | Core, Daily, Weekly, and Long-Term product loops |
-| [`docs/05_ProductPersonality.md`](docs/05_ProductPersonality.md) | JobPilot's tone, voice, and character |
-| [`docs/24_DesignPrinciples.md`](docs/24_DesignPrinciples.md) | Design principles governing UI/UX consistency |
+1. [docs/Vision.md](docs/Vision.md)
+2. [docs/ProblemStatement.md](docs/ProblemStatement.md)
+3. [docs/FounderContext.md](docs/FounderContext.md)
+4. [docs/PRD.md](docs/PRD.md)
+5. [docs/ProductLoop.md](docs/ProductLoop.md)
+6. [docs/Features.md](docs/Features.md)
+7. [docs/Architecture.md](docs/Architecture.md)
+8. [docs/TechSpec.md](docs/TechSpec.md)
+9. [docs/API_Spec.md](docs/API_Spec.md)
+10. [docs/DatabaseDesign.md](docs/DatabaseDesign.md)
+11. [docs/Roadmap.md](docs/Roadmap.md)
+12. [docs/Decision.md](docs/Decision.md)
+13. [docs/FAQ.md](docs/FAQ.md)
 
-> If a document referenced above doesn't yet exist in your local `docs/` folder, it's in progress — check open issues or the roadmap below.
+Additional supporting docs:
 
----
+- [docs/ProductPrinciples.md](docs/ProductPrinciples.md)
+- [docs/ProductPersonality.md](docs/ProductPersonality.md)
+- [docs/InformationArchitecture.md](docs/InformationArchitecture.md)
+- [docs/UserPersonas.md](docs/UserPersonas.md)
+- [docs/UserJourney.md](docs/UserJourney.md)
+- [docs/DesignPrinciples.md](docs/DesignPrinciples.md)
+- [docs/SuccessCriteria.md](docs/SuccessCriteria.md)
 
-## Development Roadmap
+## Development Process
 
-- [x] Founder Context
-- [x] Product Requirements Document (PRD)
-- [x] Product Loop documentation
-- [x] Product Personality documentation
-- [x] Design Principles documentation
-- [ ] Information Architecture
-- [ ] Database schema
-- [ ] Backend (Authentication, Resume Upload, Career Profile)
-- [ ] Job Discovery connectors (LinkedIn, Wellfound, Internshala, Company, Manual URL)
-- [ ] Match Engine (scoring, confidence, explanation)
-- [ ] Skill Gap Analysis / Opportunity Unlock
-- [ ] Frontend Dashboard
-- [ ] Application Tracker
-- [ ] Public MVP release
+Because the codebase is still being formed, the project currently follows a docs-first development process.
 
----
+### 1. Define the problem
+
+Start with the product intent and constraints:
+
+- Vision
+- Problem statement
+- Founder context
+- Product principles
+
+### 2. Lock the product scope
+
+Before building a feature, confirm it is defined in:
+
+- [docs/PRD.md](docs/PRD.md)
+- [docs/Features.md](docs/Features.md)
+- [docs/ProductLoop.md](docs/ProductLoop.md)
+
+If a requirement is unclear, the expected move is to clarify the docs first instead of guessing in code.
+
+### 3. Design the implementation
+
+Use the engineering docs to decide how the feature should be built:
+
+- [docs/Architecture.md](docs/Architecture.md)
+- [docs/TechSpec.md](docs/TechSpec.md)
+- [docs/API_Spec.md](docs/API_Spec.md)
+- [docs/DatabaseDesign.md](docs/DatabaseDesign.md)
+
+### 4. Record important decisions
+
+If a feature requires a meaningful product or engineering tradeoff, capture it in:
+
+- [docs/Decision.md](docs/Decision.md)
+
+This helps future contributors understand why a path was chosen.
+
+### 5. Implement in small slices
+
+When code work begins, contributors should prefer:
+
+- One module or concern per change
+- Small, reviewable pull requests
+- Clear references back to the relevant product or technical doc
+
+Suggested build order:
+
+1. Project setup and local environment
+2. Database and core backend models
+3. Authentication and resume upload flow
+4. Career Profile generation and editing
+5. Job discovery connectors
+6. Match engine and explanations
+7. Dashboard experience
+8. Application tracker
+
+### 6. Keep docs and code aligned
+
+If implementation changes behavior, assumptions, naming, or scope, update the relevant document in the same change whenever possible.
+
+In this repo, docs are part of the product, not project decoration.
 
 ## Contributing
 
-JobPilot is early enough that contributions can meaningfully shape its direction, not just its code.
+Useful ways to contribute right now:
 
-**Ways to help right now:**
-- Read [`docs/JobPilot_PRD.md`](docs/JobPilot_PRD.md) and flag gaps, inconsistencies, or open questions.
-- Pick up a module from the [roadmap](#development-roadmap) marked incomplete.
-- Improve documentation clarity — this project treats docs as a first-class deliverable.
-- File issues for anything ambiguous, broken, or missing.
+- Fix naming, clarity, and consistency issues across docs
+- Tighten API, architecture, or database definitions
+- Add implementation scaffolding for planned modules
+- Build one clearly scoped MVP slice from the documented plan
 
-**Before opening a PR:**
-1. Check existing issues to avoid duplicate work.
-2. For anything beyond a small fix, open an issue first to discuss approach.
-3. Keep PRs scoped to one module or concern.
-4. Reference the relevant PRD section in your PR description.
+Before making a large change:
 
----
+1. Read the relevant docs first
+2. Confirm the feature belongs in MVP scope
+3. Document any major new decision
+4. Keep the change focused
 
-## Vision
+## Roadmap Direction
 
-JobPilot exists to give every technical student and early-career engineer a clear, evidence-based understanding of their own market value — what fits them, why, and what would open more doors — replacing blind, high-volume job applications with focused, explainable career decisions.
+The high-level roadmap currently moves through these stages:
 
----
+1. Foundation
+2. Career Intelligence
+3. Application Intelligence
+4. Interview Intelligence
+5. Career Intelligence Platform
+6. Professional Growth
+7. Productivity and Automation
+8. AI Career Operating System
 
-## Guiding Principles
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**🔍 Explain, don't assert**
-Every score, ranking, or recommendation ships with a plain-language "why."
-
-</td>
-<td width="33%" valign="top">
-
-**🧭 Decisions, not noise**
-Success is measured by decision quality and interview conversion, not application count.
-
-</td>
-<td width="33%" valign="top">
-
-**🔒 User stays in control**
-JobPilot never auto-applies. The user decides, always.
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-**📊 Evidence over confidence**
-Low-confidence outputs are labeled as such — never smoothed over.
-
-</td>
-<td width="33%" valign="top">
-
-**🧩 Modular by design**
-Job sources are independent, swappable connectors — not a monolith.
-
-</td>
-<td width="33%" valign="top">
-
-**🌱 Earned, not assumed**
-Career DNA compounds from real usage over time — it isn't faked early to look more advanced than it is.
-
-</td>
-</tr>
-</table>
-
----
-
-## Future Roadmap (Timeline View)
-
-```mermaid
-timeline
-    title JobPilot — Long-Term Direction
-    Now : MVP - Resume Upload, Career Profile, Job Discovery, Match Engine, Skill Gap Analysis, Dashboard, Application Tracker
-    Next : Career DNA : Resume Tailoring
-    Later : HR Discovery : Cold Email Assistant : Company Research
-    Future : Interview Intelligence : Market Intelligence
-```
-
----
+See [docs/Roadmap.md](docs/Roadmap.md) for the full milestone breakdown.
 
 ## License
 
-This project is licensed under the **MIT License**.
-
-```
-MIT License
-
-Copyright (c) 2026 JobPilot
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-```
-
-See [`LICENSE`](LICENSE) for the full text.
-
----
+This project is licensed under the MIT License.
 
 ## Contact
 
-- **GitHub:** [github.com/shru089](https://github.com/shru089)
-- **Repository:** [github.com/shru089/JobPilot](https://github.com/shru089/JobPilot)
-- **LinkedIn:** [linkedin.com/in/shrishti-singh-455566348](https://www.linkedin.com/in/shrishti-singh-455566348/)
-- **Email:** [shrishtis089@gmail.com](mailto:shrishtis089@gmail.com)
----
-
-<div align="center">
-
-Built with a focus on clarity over noise, and decisions over applications.
-
-</div>
+- GitHub: https://github.com/shru089
+- Repository: https://github.com/shru089/JobPilot
+- LinkedIn: https://www.linkedin.com/in/shrishti-singh-455566348/
+- Email: shrishtis089@gmail.com
